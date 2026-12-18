@@ -35,7 +35,12 @@ p{margin:0}
 #read{position:absolute;left:0;right:0;bottom:var(--bottom);font-size:13px;color:#d0c3b6;letter-spacing:.22em;animation:arrive 1.3s 8.6s both}
 #read:before,#turn:after{content:"";display:block;width:24px;height:1px;margin:0 auto 14px;background:currentColor;opacity:.55}
 #wait{top:66%;font-size:14px;line-height:2.3;white-space:normal;width:90%;letter-spacing:.14em;pointer-events:auto}
-#wait button{text-decoration:underline;text-underline-offset:5px}
+#opening{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;text-align:center;transition:opacity .5s;pointer-events:none}
+#opening.gone{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#opening img{width:min(46vw,32vh);height:min(50vw,35vh);object-fit:contain}
+#opening h1{font-size:clamp(17px,4.8vw,22px);margin:2vh 0 12px;font-weight:400;letter-spacing:.25em;text-indent:.25em}
+#progress,#wait{font:14px var(--serif);letter-spacing:.14em;font-variant-numeric:tabular-nums;color:#cec1b8}
+#wait{z-index:2}
 #distance,#veil,#shade,#light{opacity:0}
 #distance{background:radial-gradient(ellipse at 50% 55%,transparent 38%,#04000a49)}
 #veil{background:#000}
@@ -47,14 +52,16 @@ p{margin:0}
 }
 [data-page=rose] #words p{writing-mode:vertical-rl;text-orientation:upright;font-feature-settings:"vert" 0,"vrt2" 0;animation:arrive 1.94s 5.8s both}
 [data-page=rose] #words #line{margin-top:2.75em;animation-delay:6.96s}
+[data-page=rose] #words p{position:relative}
 .verse-quote{
-  display:inline-block;writing-mode:horizontal-tb;vertical-align:middle;
-  text-align:center;letter-spacing:0;font-family:"Times New Roman",serif;
-  width:1em;height:.78em;line-height:1;font-size:1.16em;
-  transform:rotate(180deg);transform-origin:center;
+  position:absolute;left:50%;display:grid;place-items:center;
+  writing-mode:horizontal-tb;white-space:nowrap;letter-spacing:0;text-indent:0;
+  font:1.16em/1 "Times New Roman",serif;
+  width:1em;height:1em;transform:translateX(-50%) rotate(180deg)
 }
-#poem .verse-quote{margin-bottom:.42em}
-#line .verse-quote{margin-top:.12em}
+#poem .verse-quote{bottom:calc(100% + .16em)}
+#line .verse-quote{top:calc(100% - .19em)}
+[data-page=rose] #words{margin-top:1.25em}
 [data-page=wilt] #words{left:10%;top:auto;bottom:15.5%;transform:none;text-align:left;letter-spacing:.15em;text-indent:0;font-size:clamp(16px,min(2.88dvh,4.55vw),29px);text-shadow:var(--ink)}
 [data-page=wilt] #words p{animation-delay:7.86s}
 [data-page=wilt] #words #line{animation-delay:8.66s;text-indent:1.15em}
@@ -92,6 +99,7 @@ p{margin:0}
 @keyframes depart{from{opacity:1}to{opacity:0}}
 [data-page=snow] #words{top:49%;color:#403b42}
 [data-page=snow] #words #line{animation-delay:1.29s}
+[data-page=snow][data-phrase] #words #line{animation-delay:3.39s}
 [data-page=stage] #words{top:84.6%;text-shadow:var(--ink),0 0 20px #020204;font-size:clamp(19px,3.16dvh,36px)}
 [data-page=stage] #words #poem{animation:arrive 1.82s 5.65s both}
 #turn{bottom:max(2.5dvh,env(safe-area-inset-bottom),8px);padding:8px 20px;letter-spacing:.42em;text-indent:.42em;font-size:clamp(16px,2.23dvh,22px);text-shadow:var(--ink);animation:arrive 1.42s 7s both}
@@ -123,7 +131,8 @@ p{margin:0}
 #touch[data-kind=keys]:before,#touch[data-kind=keys]:after{box-shadow:0 0 6px #3922349c,inset 0 0 7px #2c0c2582}
 #touch:before{animation:breathe 2.52s ease-in-out infinite}
 #touch:after{animation:ripple 2.52s ease-out infinite}
-#touch[data-kind=silk]{animation-duration:5.1s}
+#touch[data-kind=silk]{animation:silk-life 5.9s ease-in-out both}
+@keyframes silk-life{0%,100%{opacity:0}21%,78%{opacity:.93}}
 #touch span{
   position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;
   font-size:13px;letter-spacing:.15em;text-shadow:var(--ink)
@@ -218,6 +227,6 @@ textarea:focus,input:focus{box-shadow:0 1px #8c624e}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}
-  #gesture svg,[data-page=light] #audio,#touch,#touch:before,#touch:after{animation:none}
+  #gesture svg,[data-page=light] #audio,#touch,#touch[data-kind=silk],#touch:before,#touch:after{animation:none}
   #touch:after{transform:scale(1.24);opacity:.29}
 }
