@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<title>愿与愁 · 玫瑰与风雪</title>
+<link rel="preload" href="bloom.webp" as="image" crossorigin>
+<link rel="preload" href="Verse.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="story.css">
+</head>
+<body id="story" data-page="rose">
+<main>
+  <div id="distance" aria-hidden="true"></div>
+  <div id="rose" aria-hidden="true"></div>
+  <div id="light" aria-hidden="true"></div>
+  <div id="veil"></div>
+  <div id="shade"></div>
+  <div id="words" aria-live="polite" aria-atomic="true">
+    <p id="poem"></p>
+    <p id="line"></p>
+    <p id="third">人们开始存在宇宙</p>
+    <p id="fourth">黑夜和白昼”</p>
+  </div>
+  <button id="next" aria-label="阅读下一页"><span id="read">轻触画面，继续阅读</span></button>
+  <button id="turn" hidden>回望</button>
+  <div id="wait" role="status" hidden>正在打开舞台…</div>
+  <div id="explore" hidden>
+    <button type="button" id="touch" hidden><span></span></button>
+    <div id="gesture" role="status"><svg width="54" height="14" viewBox="0 0 54 14" aria-hidden="true"><path d="M8 3 3 7l5 4M3 7h48m-5-4 5 4-5 4" stroke="currentColor" fill="none"/></svg>左右滑动，环顾四周</div>
+    <button id="letter" hidden><svg aria-hidden="true" width="21" height="15" viewBox="0 0 21 15" fill="none" stroke="currentColor"><rect x="1" y="1" width="19" height="13" rx="1"/><path d="m1 2 9.5 7L20 2"/></svg>属于你的愿与愁</button>
+    <button id="about-music" type="button" popovertarget="credits" aria-label="声音与署名" title="声音与署名"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="9" cy="9" r="7.2"/><path d="M9 7.9v4.9M9 5v1.2" stroke-width="1.5"/></svg></button>
+    <section id="credits" popover aria-label="声音与署名">
+      <button type="button" popovertarget="credits" popovertargetaction="hide" aria-label="关闭说明">×</button>
+      <h2>声音与署名</h2>
+      <p id="music-note">钢琴按画面分段演奏。“岁月在默数”一段参考了《愿与愁》现场钢琴前奏。</p>
+      <p>自由探索时的钢琴为这座舞台单独编写。轻触琴键，伴奏会轻下来。</p>
+      <p>《玫瑰少年》词／蔡依林、阿信<br>《愿与愁》词／小寒　曲／林俊杰</p>
+      <footer>钢琴采样由 Alexander Holm 录制<br><a href="https://github.com/Tonejs/audio/blob/master/salamander/README" target="_blank" rel="noopener noreferrer">Salamander Grand Piano V2</a> · <a href="https://creativecommons.org/licenses/by/3.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 3.0</a><br>经裁剪、重采样、移调和混音处理</footer>
+    </section>
+    <button id="again">重读</button><button id="motion">暂停动态</button>
+  </div>
+  <button id="audio" hidden aria-pressed="false" title="钢琴与现场人声"><span>声音关</span></button>
+  <nav aria-label="选择机位">
+    <button type="button" data-camera="front">全景</button>
+    <button type="button" data-camera="stand">看台</button>
+    <button type="button" data-camera="keys">钢琴</button>
+    <button type="button" data-camera="garden">花园</button>
+    <button type="button" data-camera="rose">玫瑰</button>
+    <button type="button" data-camera="back">回望</button>
+  </nav>
+</main>
+<!-- Piano samples: Alexander Holm, Salamander Grand Piano V2, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ via https://github.com/Tonejs/audio/tree/master/salamander . Trimmed and resampled. -->
+<dialog aria-labelledby="title">
+  <form id="paper">
+    <button id="close" type="button" aria-label="回到舞台">×</button>
+    <h1 id="title">属于你的愿与愁</h1>
+    <textarea name="message" maxlength="5000" required aria-label="信的内容" placeholder="在这里，写下你的故事……"></textarea>
+    <input name="author" maxlength="40" aria-label="署名" placeholder="署名（选填）">
+    <div class="row"><span id="notice" role="status">只保存在当前浏览器，不会上传或公开。</span><button type="submit">保存这封信</button></div>
+  </form>
+</dialog>
+<script type="module" src="viewer.js"></script>
+</body></html>
