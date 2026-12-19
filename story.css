@@ -1,8 +1,7 @@
-@font-face{font-family:StorySerif;src:url(Serif.woff2) format('woff2');font-display:swap}
-@font-face{font-family:VerseSC;src:url(Verse.woff2) format('woff2');font-display:swap}
+@font-face{font-family:StorySerif;src:url(Serif.woff2?v=ccfe929d) format('woff2');font-display:swap}
 :root{
   color-scheme:dark;
-  --serif:StorySerif,VerseSC,"Noto Serif SC","Songti SC",STSong,SimSun,serif;
+  --serif:StorySerif,"Noto Serif SC","Songti SC",STSong,SimSun,serif;
   --bottom:max(3.7dvh,calc(env(safe-area-inset-bottom) + 7px),16px);
   --top:max(12px,env(safe-area-inset-top));
   --ink:0 1px 4px #000d,0 2px 16px #080311b3;
@@ -24,6 +23,8 @@ body[data-page="free"]>canvas[data-held]{cursor:grabbing}
 main{isolation:isolate;z-index:1;pointer-events:none}
 main button{pointer-events:auto;touch-action:manipulation}
 #rose{background:#000}
+#piano-still{background:#000 center/cover no-repeat;transition:opacity .45s}
+#piano-still.fade{opacity:0}
 #next{touch-action:none}
 #words,#wait,#turn,#letter,#gesture,#touch{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center}
 #words{top:50%;transform:translate(-50%,-50%);font-size:clamp(20px,min(3.42dvh,5.55vw),42px);line-height:2.12;letter-spacing:.205em;text-indent:.205em}
@@ -184,7 +185,7 @@ nav button[aria-pressed=true]:after{transform:translateX(-50%) scaleX(1)}
 #credits a{color:inherit;text-underline-offset:3px}
 dialog{
   --wine:#852b37;--paper:#faf5ea;--hair:#8e5b4130;
-  --book:LetterSerif,"Noto Serif SC","Songti SC",STSong,SimSun,serif;
+  --book:var(--serif);
   color-scheme:light;color:#3c2d29;background:var(--paper);border:0;padding:0;
   width:min(93vw,540px);max-width:none;max-height:none;overflow:hidden;
   font:clamp(13px,3.72vw,16px)/1.91 var(--book);box-shadow:0 24px 90px #0009;
@@ -215,7 +216,7 @@ dialog button:focus-visible,dialog a:focus-visible{outline-color:var(--wine)}
 .separation{color:#9d7863;line-height:1;padding:1.6em 0;letter-spacing:0}
 #paper textarea,#paper input[name]{
   -webkit-appearance:none;appearance:none;display:block;user-select:text;-webkit-user-select:text;
-  color:#372321;caret-color:var(--wine);font:17px/34px "Kaiti SC",STKaiti,KaiTi,"Noto Serif SC",var(--book);
+  color:#372321;caret-color:var(--wine);font:17px/34px "Kaiti SC",STKaiti,KaiTi,"Noto Serif SC","Songti SC",STSong,SimSun,serif;
   resize:none;outline:none;scroll-margin-block:55px
 }
 #paper textarea{
@@ -225,7 +226,7 @@ dialog button:focus-visible,dialog a:focus-visible{outline-color:var(--wine)}
 }
 #paper input[name]{text-align:right;margin-left:auto;width:64%;border-bottom:1px solid var(--hair)}
 #paper :is(textarea,input):focus{box-shadow:0 1px #9e6061}
-#paper ::placeholder{color:#907668;opacity:1}
+#paper ::placeholder{color:#907668;opacity:1;font-family:var(--book)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;text-align:left}
 .row button{background:var(--wine);color:#fff9ef;flex-shrink:0;font-size:15px;letter-spacing:.105em;padding:0 1.1em}
 .row button:disabled{opacity:.68}
@@ -267,6 +268,22 @@ dialog:has(#keepsake:not([hidden])){width:min(93vw,540px)}
 @media(max-width:360px){
   #paper .page{padding-inline:12px}
   #paper .row button{padding:0 .75em}
+}
+@media(max-width:600px){
+  /* Give the ruled part of the stationery its own margins, keeping the verse widths. */
+  #paper .reply{--inset:clamp(10px,3.5vw,18px);padding-bottom:max(34px,env(safe-area-inset-bottom))}
+  #paper textarea{width:calc(100% - 2 * var(--inset));margin:1.45em var(--inset) 14px}
+  #paper input[name]{margin-right:var(--inset);width:calc((100% - 2 * var(--inset)) * .64)}
+  #paper .row,#notice{margin-inline:var(--inset)}
+}
+@media(max-aspect-ratio:3/4){
+  /* Keep the flower centered until the two vertical lines begin to fade in. */
+  [data-page=rose] #rose canvas{transform:translateX(3.7%)}
+  [data-page=wilt] #rose canvas{transition:transform 3.6s ease-in-out}
+}
+@media(max-aspect-ratio:3/4) and (prefers-reduced-motion:no-preference){
+  [data-page=rose] #rose canvas{animation:frame-rose 3.6s 4.45s ease-in-out backwards}
+  @keyframes frame-rose{from{transform:translateX(8.6%)}to{transform:translateX(3.7%)}}
 }
 @media(max-aspect-ratio:1/1){
   [data-page=rose] #words{left:85.6%;top:39.5%;font-size:clamp(13px,3.77vw,25px)}
