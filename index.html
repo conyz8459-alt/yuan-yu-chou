@@ -406,7 +406,7 @@ dialog:has(#keepsake:not([hidden])){width:min(93vw,540px)}
 </dialog>
 <dialog id="send-confirm" aria-labelledby="send-title" aria-describedby="send-info send-privacy">
   <h2 id="send-title">寄出这封信吗？</h2>
-  <p id="send-info">确认后，站长会收到你的正文和署名。审核通过的信件将于北京时间 2027 年 1 月 12 日零点起在玫瑰园公开。</p>
+  <p id="send-info">确认后，站长会收到你的正文和署名。审核通过的信件将于北京时间 2027 年 1 月 12 日零点起在玫瑰园网页公开。</p>
   <p id="send-privacy">请确认信中没有联系方式等隐私信息。</p>
   <div class="row">
     <button type="button" id="revise" autofocus>返回修改</button>
@@ -422,8 +422,8 @@ dialog:has(#keepsake:not([hidden])){width:min(93vw,540px)}
     if((location.hash==='#letter')!==letterMode)location.reload()
   })
   const progress=document.getElementById('progress')
-  const src='viewer.js?v=d052e18580'
-  const bytes=790854 // release size
+  const src='viewer.js?v=fe5045c330'
+  const bytes=791100 // release size
   let retries=0
   function load(){
     const req=new XMLHttpRequest()
