@@ -428,8 +428,8 @@ dialog:has(#keepsake:not([hidden])){width:min(93vw,540px)}
     if((location.hash==='#letter')!==letterMode)location.reload()
   })
   const progress=document.getElementById('progress')
-  const src='viewer.js?v=a3dbea1295'
-  const bytes=798708 // release size
+  const src='viewer.js?v=7bb5048771'
+  const bytes=798712 // release size
   // Start the large transfers alongside the viewer. The viewer consumes each once.
   const shares={viewer:9,'stage-v1.dat':45,'piano-v1.mp3':24,'crowd.mp3':5,art:6,sound:4,model:4,paint:2}
   const fractions={}
@@ -442,19 +442,48 @@ dialog:has(#keepsake:not([hidden])){width:min(93vw,540px)}
       progress.textContent='正在加载 '+value+'%'
     }
   }
-  async function asset(name){
-    const response=await fetch(name)
-    if(!response.ok)throw Error(name+' '+response.status)
-    const size=Number(response.headers.get('Content-Length'))
-    let received=0,stream=response.body
-    if(size&&stream&&typeof TransformStream==='function'){
-      stream=stream.pipeThrough(new TransformStream({transform(chunk,dest){
-        received+=chunk.byteLength
-        report(name,received/size)
-        dest.enqueue(chunk)
-      }}))
+  // Only the two versioned static assets are stored here. Never cache letters.
+  const lengths={'stage-v1.dat':1845286,'piano-v1.mp3':973196}
+  async function transfer(name,attempt){
+    const controller=new AbortController()
+    let idle
+    function active(){
+      clearTimeout(idle)
+      idle=setTimeout(()=>controller.abort(),25000)
     }
-    const data=await (stream?new Response(stream):response).arrayBuffer()
+    active()
+    try{
+      const response=await fetch(name,{signal:controller.signal,cache:attempt?'reload':'default'})
+      if(!response.ok)throw Error(name+' '+response.status)
+      const size=lengths[name]||Number(response.headers.get('Content-Length'))
+      let received=0,stream=response.body
+      if(stream&&typeof TransformStream==='function'){
+        stream=stream.pipeThrough(new TransformStream({transform(chunk,dest){
+          active()
+          received+=chunk.byteLength
+          if(size)report(name,received/size)
+          dest.enqueue(chunk)
+        }}))
+      }else clearTimeout(idle)
+      const data=await (stream?new Response(stream):response).arrayBuffer()
+      if(lengths[name]&&data.byteLength!==lengths[name])throw Error('Incomplete '+name)
+      return data
+    }finally{clearTimeout(idle)}
+  }
+  async function asset(name){
+    let cache
+    if(lengths[name])try{
+      cache=await caches.open('yyc-static-v1')
+      const hit=await cache.match(name)
+      if(hit){
+        const data=await hit.arrayBuffer()
+        if(data.byteLength===lengths[name]){report(name);return data}
+      }
+    }catch{}
+    let data
+    try{data=await transfer(name,0)}
+    catch{data=await transfer(name,1)}
+    if(cache)cache.put(name,new Response(data)).catch(()=>{})
     report(name)
     return data
   }
@@ -490,7 +519,15 @@ dialog:has(#keepsake:not([hidden])){width:min(93vw,540px)}
     const req=new XMLHttpRequest()
     req.open('GET',src)
     req.responseType='arraybuffer'
+    let idle
+    const active=()=>{
+      clearTimeout(idle)
+      idle=setTimeout(()=>req.abort(),25000)
+    }
+    active()
+    req.onloadend=()=>clearTimeout(idle)
     req.onprogress=function(event){
+      active()
       const total=event.lengthComputable?event.total:bytes
       if(total)report('viewer',event.loaded/total)
     }
@@ -512,7 +549,7 @@ dialog:has(#keepsake:not([hidden])){width:min(93vw,540px)}
       script.src=url
       document.body.appendChild(script)
     }
-    req.onerror=retry
+    req.onerror=req.onabort=retry
     req.send()
   }
   function retry(){
