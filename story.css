@@ -37,6 +37,11 @@ p{margin:0}
 #wait{top:66%;font-size:14px;line-height:2.3;white-space:normal;width:90%;letter-spacing:.14em;pointer-events:auto}
 #opening{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;text-align:center;transition:opacity .5s;pointer-events:none}
 #opening.gone{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#opening.ready{pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#opening.gone{pointer-events:none}
+#begin{font:14px var(--serif);letter-spacing:.16em;color:#f4e1d2;padding:0 12px;animation:arrive .5s both}
+#begin:before{content:"";display:inline-block;margin-right:10px;border:5px solid transparent;border-left:8px solid currentColor;border-right:0}
+#progress{min-height:44px;display:grid;place-items:center}
 #opening img{width:min(46vw,32vh);height:min(50vw,35vh);object-fit:contain}
 #opening h1{font-size:clamp(17px,4.8vw,22px);margin:2vh 0 12px;font-weight:400;letter-spacing:.25em;text-indent:.25em}
 #progress,#wait{font:14px var(--serif);letter-spacing:.14em;font-variant-numeric:tabular-nums;color:#cec1b8}
