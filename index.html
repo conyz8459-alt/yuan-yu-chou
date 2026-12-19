@@ -221,7 +221,7 @@ dialog button:focus-visible,dialog a:focus-visible{outline-color:var(--wine)}
 .verses .refrain{font-size:1.09em;color:var(--wine);margin:1.3em 0 0;letter-spacing:.19em;text-indent:.19em}
 .dedication .verses p:last-child{margin-bottom:0}
 .separation{color:#9d7863;line-height:1;padding:1.6em 0;letter-spacing:0}
-#paper textarea,#paper input{
+#paper textarea,#paper input[name]{
   -webkit-appearance:none;appearance:none;display:block;user-select:text;-webkit-user-select:text;
   color:#372321;caret-color:var(--wine);font:17px/34px "Kaiti SC",STKaiti,KaiTi,"Noto Serif SC",var(--book);
   resize:none;outline:none;scroll-margin-block:55px
@@ -231,14 +231,27 @@ dialog button:focus-visible,dialog a:focus-visible{outline-color:var(--wine)}
   background:repeating-linear-gradient(transparent 0 33px,var(--hair) 33px 34px);
   overscroll-behavior:auto;white-space:pre-wrap;overflow-wrap:anywhere
 }
-#paper input{text-align:right;margin-left:auto;width:64%;border-bottom:1px solid var(--hair)}
+#paper input[name]{text-align:right;margin-left:auto;width:64%;border-bottom:1px solid var(--hair)}
 #paper :is(textarea,input):focus{box-shadow:0 1px #9e6061}
 #paper ::placeholder{color:#907668;opacity:1}
 .row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;text-align:left}
 .row button{background:var(--wine);color:#fff9ef;flex-shrink:0;font-size:15px;letter-spacing:.105em;padding:0 1.1em}
 .row button:disabled{opacity:.68}
 #notice,#saved{color:#72594e;line-height:1.7;font:12px/1.7 var(--book)}
-#notice{max-width:18em}
+#send-confirm{
+  width:min(90vw,400px);max-height:90dvh;overflow:auto;overscroll-behavior:contain;
+  padding:28px clamp(20px,6vw,32px);font:15px/1.9 var(--book);
+  background:linear-gradient(110deg,#f8efe2,#fffaf2 55%,#f7eedf)
+}
+#send-confirm::backdrop{background:#28171866;backdrop-filter:blur(4px)}
+#send-title{margin:0 0 16px;text-align:center;color:var(--wine);font:400 21px/1.6 var(--book);letter-spacing:.08em}
+#send-info{margin:0}
+#send-privacy{margin:10px 0 0;color:#785748;font-size:13px}
+#notice{margin:12px 0 0;text-align:left;overflow-wrap:anywhere}
+#notice:empty,#saved:empty{display:none}
+#saved{overflow-wrap:anywhere;user-select:text}
+#paper .row{margin-top:18px}
+#paper #local-print,#revise{background:transparent;color:var(--wine);padding:0 .5em;border-bottom:1px solid var(--hair)}
 dialog:has(#keepsake:not([hidden])){width:min(93vw,540px)}
 .letter-tools{position:sticky;top:0;z-index:1;background:var(--paper);display:flex;align-items:center;padding:5px 50px 5px 18px;gap:24px;border-bottom:1px solid var(--hair)}
 .letter-tools :is(a,button){font:15px/44px var(--book);letter-spacing:.08em;color:var(--wine);text-decoration:none;cursor:pointer}
@@ -369,14 +382,16 @@ dialog:has(#keepsake:not([hidden])){width:min(93vw,540px)}
       <div class="verses">
         <p>如果有时间<br>你可以在这里写下一段关于你和小苏的故事</p>
         <p>他如何吸引你、如何影响你<br>你又如何在这个过程里看见自己<br>写下属于你的愿与愁</p>
-        <p>它会变成一朵玫瑰<br>被种在永恒不朽的电子玫瑰园里<br>网页将在1.12的零点公开<br>当做礼物，祝他生日快乐</p>
+        <p>寄出后，审核通过的信会变成一朵玫瑰<br>被种在永恒不朽的电子玫瑰园里<br>玫瑰园网页将在1.12的零点公开<br>当做礼物，祝他生日快乐</p>
         <p class="refrain">这是我们的不朽</p>
       </div>
       <textarea name="message" maxlength="5000" required aria-label="信的内容" placeholder="在这里，写下你的故事……"></textarea>
-      <input name="author" maxlength="40" aria-label="署名" placeholder="署名">
+      <input name="author" maxlength="40" required aria-label="署名" placeholder="署名">
+      <p id="notice" role="status"></p>
       <div class="row">
-        <span id="notice" role="status">信件只保存在本机，不会上传或公开。</span>
-        <button type="submit">保存这封信</button>
+        <button id="local-print" type="button">保存长图</button>
+        <button type="submit">寄出这封信</button>
+        <button id="another" type="button" hidden>再写一封</button>
       </div>
     </section>
   </form>
@@ -389,11 +404,20 @@ dialog:has(#keepsake:not([hidden])){width:min(93vw,540px)}
     <img id="print" alt="属于你的愿与愁 · 信件长图">
   </section>
 </dialog>
+<dialog id="send-confirm" aria-labelledby="send-title" aria-describedby="send-info send-privacy">
+  <h2 id="send-title">寄出这封信吗？</h2>
+  <p id="send-info">确认后，站长会收到你的正文和署名。审核通过的信件将于北京时间 2027 年 1 月 12 日零点起在玫瑰园公开。</p>
+  <p id="send-privacy">请确认信中没有联系方式等隐私信息。</p>
+  <div class="row">
+    <button type="button" id="revise" autofocus>返回修改</button>
+    <button type="button" id="consent">同意并寄出</button>
+  </div>
+</dialog>
 <script>
 (function start(){
   const progress=document.getElementById('progress')
-  const src='viewer.js?v=a654760ac7'
-  const bytes=789358 // release size
+  const src='viewer.js?v=d052e18580'
+  const bytes=790854 // release size
   let retries=0
   function load(){
     const req=new XMLHttpRequest()

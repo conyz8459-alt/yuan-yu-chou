@@ -208,7 +208,7 @@ dialog button:focus-visible,dialog a:focus-visible{outline-color:var(--wine)}
 .verses .refrain{font-size:1.09em;color:var(--wine);margin:1.3em 0 0;letter-spacing:.19em;text-indent:.19em}
 .dedication .verses p:last-child{margin-bottom:0}
 .separation{color:#9d7863;line-height:1;padding:1.6em 0;letter-spacing:0}
-#paper textarea,#paper input{
+#paper textarea,#paper input[name]{
   -webkit-appearance:none;appearance:none;display:block;user-select:text;-webkit-user-select:text;
   color:#372321;caret-color:var(--wine);font:17px/34px "Kaiti SC",STKaiti,KaiTi,"Noto Serif SC",var(--book);
   resize:none;outline:none;scroll-margin-block:55px
@@ -218,14 +218,27 @@ dialog button:focus-visible,dialog a:focus-visible{outline-color:var(--wine)}
   background:repeating-linear-gradient(transparent 0 33px,var(--hair) 33px 34px);
   overscroll-behavior:auto;white-space:pre-wrap;overflow-wrap:anywhere
 }
-#paper input{text-align:right;margin-left:auto;width:64%;border-bottom:1px solid var(--hair)}
+#paper input[name]{text-align:right;margin-left:auto;width:64%;border-bottom:1px solid var(--hair)}
 #paper :is(textarea,input):focus{box-shadow:0 1px #9e6061}
 #paper ::placeholder{color:#907668;opacity:1}
 .row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;text-align:left}
 .row button{background:var(--wine);color:#fff9ef;flex-shrink:0;font-size:15px;letter-spacing:.105em;padding:0 1.1em}
 .row button:disabled{opacity:.68}
 #notice,#saved{color:#72594e;line-height:1.7;font:12px/1.7 var(--book)}
-#notice{max-width:18em}
+#send-confirm{
+  width:min(90vw,400px);max-height:90dvh;overflow:auto;overscroll-behavior:contain;
+  padding:28px clamp(20px,6vw,32px);font:15px/1.9 var(--book);
+  background:linear-gradient(110deg,#f8efe2,#fffaf2 55%,#f7eedf)
+}
+#send-confirm::backdrop{background:#28171866;backdrop-filter:blur(4px)}
+#send-title{margin:0 0 16px;text-align:center;color:var(--wine);font:400 21px/1.6 var(--book);letter-spacing:.08em}
+#send-info{margin:0}
+#send-privacy{margin:10px 0 0;color:#785748;font-size:13px}
+#notice{margin:12px 0 0;text-align:left;overflow-wrap:anywhere}
+#notice:empty,#saved:empty{display:none}
+#saved{overflow-wrap:anywhere;user-select:text}
+#paper .row{margin-top:18px}
+#paper #local-print,#revise{background:transparent;color:var(--wine);padding:0 .5em;border-bottom:1px solid var(--hair)}
 dialog:has(#keepsake:not([hidden])){width:min(93vw,540px)}
 .letter-tools{position:sticky;top:0;z-index:1;background:var(--paper);display:flex;align-items:center;padding:5px 50px 5px 18px;gap:24px;border-bottom:1px solid var(--hair)}
 .letter-tools :is(a,button){font:15px/44px var(--book);letter-spacing:.08em;color:var(--wine);text-decoration:none;cursor:pointer}
