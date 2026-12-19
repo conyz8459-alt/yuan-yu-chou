@@ -415,6 +415,12 @@ dialog:has(#keepsake:not([hidden])){width:min(93vw,540px)}
 </dialog>
 <script>
 (function start(){
+  // The viewer chooses its stage or letter mode at startup. Fragment-only
+  // navigation normally reuses the document, including on browser Back.
+  const letterMode=location.hash==='#letter'
+  addEventListener('hashchange',()=>{
+    if((location.hash==='#letter')!==letterMode)location.reload()
+  })
   const progress=document.getElementById('progress')
   const src='viewer.js?v=d052e18580'
   const bytes=790854 // release size
@@ -428,7 +434,14 @@ dialog:has(#keepsake:not([hidden])){width:min(93vw,540px)}
       if(total)progress.textContent='正在加载 '+Math.min(99,Math.floor(event.loaded*100/total))+'%'
     }
     req.onload=function(){
-      if(req.status!==200||!req.response.byteLength||(bytes&&req.response.byteLength!==bytes))return retry()
+      if(req.status!==200||!req.response||!req.response.byteLength)return retry()
+      if(bytes&&req.response.byteLength!==bytes){
+        // An older cached HTML page may be paired with a newer Pages bundle.
+        const fresh=new URL(location.href)
+        if(fresh.searchParams.has('refresh'))return retry()
+        fresh.searchParams.set('refresh',Date.now())
+        return location.replace(fresh.href)
+      }
       const file=new Blob([req.response],{type:'text/javascript'})
       const script=document.createElement('script')
       const url=URL.createObjectURL(file)
