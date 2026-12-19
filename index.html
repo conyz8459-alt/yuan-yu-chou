@@ -190,20 +190,79 @@ nav button[aria-pressed=true]:after{transform:translateX(-50%) scaleX(1)}
 #credits p{margin:9px 0}
 #credits footer{font:12px/1.8 system-ui;color:#d1bfb3;margin-top:16px;padding-top:13px;border-top:1px solid #fff2}
 #credits a{color:inherit;text-underline-offset:3px}
-dialog{width:min(91vw,610px);color:#332720;background:radial-gradient(ellipse at 36% 20%,#fffdf5,#f4ebdf);border:0;padding:0;box-shadow:0 18px 100px #0006}
-dialog[open]{animation:arrive .6s both}
-dialog::backdrop{background:#060307ac;backdrop-filter:blur(9px)}
-form{padding:clamp(22px,5.5vw,58px);max-height:89dvh;overflow:auto}
-#close{position:absolute;right:8px;top:4px;width:44px;font:24px Georgia}
-h1{font-weight:400;font-size:clamp(20px,4.7vw,27px);letter-spacing:.2em;text-align:center;margin:10px auto 30px}
-textarea,input{user-select:text;display:block;width:100%;font:19px/38px STKaiti,KaiTi,var(--serif);resize:none;outline:none}
-textarea{min-height:114px;height:34dvh;background:repeating-linear-gradient(transparent 0 37px,#705a4526 37px 38px)}
-input{text-align:right;margin-top:18px;border-bottom:1px solid #705a4533}
-textarea:focus,input:focus{box-shadow:0 1px #8c624e}
-.row{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:28px}
-.row button{color:#822530;flex-shrink:0;border-bottom:1px solid #8e5550}
-#notice{color:#745b50;font-size:12px;line-height:1.9}
-
+dialog{
+  --wine:#852b37;--paper:#faf5ea;--hair:#8e5b4130;
+  --book:LetterSerif,"Noto Serif SC","Songti SC",STSong,SimSun,serif;
+  color-scheme:light;color:#3c2d29;background:var(--paper);border:0;padding:0;
+  width:min(93vw,540px);max-width:none;max-height:none;overflow:hidden;
+  font:clamp(13px,3.72vw,16px)/1.91 var(--book);box-shadow:0 24px 90px #0009;
+  -webkit-font-smoothing:antialiased
+}
+dialog[open]{animation:arrive .48s both}
+dialog::backdrop{background:#0e040bb8;backdrop-filter:blur(8px)}
+dialog button:focus-visible,dialog a:focus-visible{outline-color:var(--wine)}
+#paper,#keepsake{
+  max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;
+  scrollbar-color:#98575340 transparent;scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y pinch-zoom
+}
+#close{position:absolute;z-index:3;right:3px;top:1px;width:44px;font:24px Georgia;color:#6b5146;letter-spacing:0}
+.page{
+  padding:30px clamp(14px,4vw,42px);text-align:center;min-width:0;
+  background:radial-gradient(ellipse at 44% 35%,#fffdf671,transparent 75%),linear-gradient(106deg,#e6c4a51a,transparent 28%,#e6c4a517);
+  user-select:text
+}
+.dedication{padding-bottom:0}
+.reply{padding-top:0}
+.engraving{color:var(--wine);height:66px}
+.engraving svg{height:100%;width:auto;display:block;margin:auto}
+#title{font:400 clamp(21px,5.6vw,27px)/1.55 var(--book);margin:15px auto 1.15em;letter-spacing:.18em;text-indent:.18em;color:#69242f}
+.verses p{margin:0 auto 1.13em;text-wrap:balance;line-break:strict}
+.verses .refrain{font-size:1.09em;color:var(--wine);margin:1.3em 0 0;letter-spacing:.19em;text-indent:.19em}
+.dedication .verses p:last-child{margin-bottom:0}
+.separation{color:#9d7863;line-height:1;padding:1.6em 0;letter-spacing:0}
+#paper textarea,#paper input{
+  -webkit-appearance:none;appearance:none;display:block;user-select:text;-webkit-user-select:text;
+  color:#372321;caret-color:var(--wine);font:17px/34px "Kaiti SC",STKaiti,KaiTi,"Noto Serif SC",var(--book);
+  resize:none;outline:none;scroll-margin-block:55px
+}
+#paper textarea{
+  width:100%;height:136px;margin:1.1em 0 12px;overflow:auto;
+  background:repeating-linear-gradient(transparent 0 33px,var(--hair) 33px 34px);
+  overscroll-behavior:auto;white-space:pre-wrap;overflow-wrap:anywhere
+}
+#paper input{text-align:right;margin-left:auto;width:64%;border-bottom:1px solid var(--hair)}
+#paper :is(textarea,input):focus{box-shadow:0 1px #9e6061}
+#paper ::placeholder{color:#907668;opacity:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;text-align:left}
+.row button{background:var(--wine);color:#fff9ef;flex-shrink:0;font-size:15px;letter-spacing:.105em;padding:0 1.1em}
+.row button:disabled{opacity:.68}
+#notice,#saved{color:#72594e;line-height:1.7;font:12px/1.7 var(--book)}
+#notice{max-width:18em}
+dialog:has(#keepsake:not([hidden])){width:min(93vw,540px)}
+.letter-tools{position:sticky;top:0;z-index:1;background:var(--paper);display:flex;align-items:center;padding:5px 50px 5px 18px;gap:24px;border-bottom:1px solid var(--hair)}
+.letter-tools :is(a,button){font:15px/44px var(--book);letter-spacing:.08em;color:var(--wine);text-decoration:none;cursor:pointer}
+#saved{padding:10px 18px;text-align:center}
+#print{width:100%;display:block;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default;touch-action:auto}
+@media(min-width:930px){
+  dialog{width:min(94vw,1056px);font-size:clamp(15px,1.16vw,17px)}
+  #paper{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(90deg,transparent 46%,#96654211 49.6%,#67462d24 50%,#a5673613 50.5%,transparent 54%)}
+  .page{display:flex;flex-direction:column;justify-content:center;padding:clamp(35px,5vh,56px) clamp(24px,3vw,46px)}
+  .dedication{border-right:1px solid #78593d1a}
+  .engraving{height:80px}
+  .separation{padding:1.3em 0 0}
+  #title{margin-bottom:1.35em}
+  .reply .verses p:not(.refrain){margin-bottom:.76em}
+  .reply .refrain{margin-top:.93em}
+}
+@media(max-height:660px){
+  #paper,#keepsake{max-height:94dvh}
+  .engraving{height:52px}
+}
+@media(max-width:360px){
+  #paper .page{padding-inline:12px}
+  #paper .row button{padding:0 .75em}
+}
 @media(max-aspect-ratio:1/1){
   [data-page=rose] #words{left:85.6%;top:39.5%;font-size:clamp(13px,3.77vw,25px)}
   [data-page=wilt] #words{bottom:14%;left:7%}
@@ -275,8 +334,8 @@ textarea:focus,input:focus{box-shadow:0 1px #8c624e}
     <section id="credits" popover aria-label="配乐与署名">
       <button type="button" popovertarget="credits" popovertargetaction="hide" aria-label="关闭说明">×</button>
       <h2>配乐与署名</h2>
-      <p id="music-note">“岁月在默数”和“漫天风雪”两处的配乐，均参考了《愿与愁》现场的钢琴演奏。</p>
-      <p>自由探索时的配乐为这座舞台单独编写。关掉配乐，仍可弹奏钢琴。</p>
+      <p id="music-note">“岁月在默数”与“漫天风雪”两处使用了苏新皓《愿与愁》现场演奏的曲谱，其余配乐为这个网页单独编写。</p>
+      <p>关掉配乐后仍可听到互动触发音。</p>
       <p>《玫瑰少年》词／蔡依林、阿信<br>《愿与愁》词／小寒　曲／林俊杰</p>
       <footer>钢琴采样由 Alexander Holm 录制<br><a href="https://github.com/Tonejs/audio/blob/master/salamander/README" target="_blank" rel="noopener noreferrer">Salamander Grand Piano V2</a> · <a href="https://creativecommons.org/licenses/by/3.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 3.0</a><br>经裁剪、重采样、移调和混音处理</footer>
     </section>
@@ -294,19 +353,47 @@ textarea:focus,input:focus{box-shadow:0 1px #8c624e}
 </main>
 <!-- Piano samples: Alexander Holm, Salamander Grand Piano V2, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ via https://github.com/Tonejs/audio/tree/master/salamander . Trimmed and resampled. -->
 <dialog aria-labelledby="title">
-  <form id="paper">
-    <button id="close" type="button" aria-label="回到舞台">×</button>
-    <h1 id="title">属于你的愿与愁</h1>
-    <textarea name="message" maxlength="5000" required aria-label="信的内容" placeholder="在这里，写下你的故事……"></textarea>
-    <input name="author" maxlength="40" aria-label="署名" placeholder="署名（选填）">
-    <div class="row"><span id="notice" role="status">只保存在当前浏览器，不会上传或公开。</span><button type="submit">保存这封信</button></div>
+  <button id="close" type="button" aria-label="回到舞台" autofocus>×</button>
+  <form id="paper" method="dialog">
+    <section class="page dedication">
+      <div class="engraving" aria-hidden="true"></div>
+      <h1 id="title">属于你的愿与愁</h1>
+      <div class="verses">
+        <p>在这偌大的宇宙<br>人类灵魂从诞生的那一刻起或许就已经注定了孤独<br>我们在各自的命运里一遍遍地经历各种事与愿违<br>经历无奈、失落、悲伤、离别、绝望</p>
+        <p>在这一切都会走向消逝的宇宙<br>渺小的人类如何抵抗悲观的命运<br>好在<br>有些相似的灵魂会在相遇时认出彼此<br>没关系<br>漫天的风雪里，我们可以一起颤抖</p>
+        <p>爱过就不朽</p>
+      </div>
+      <div class="separation">——</div>
+    </section>
+    <section class="page reply">
+      <div class="verses">
+        <p>如果有时间<br>你可以在这里写下一段关于你和小苏的故事</p>
+        <p>他如何吸引你、如何影响你<br>你又如何在这个过程里看见自己<br>写下属于你的愿与愁</p>
+        <p>它会变成一朵玫瑰<br>被种在永恒不朽的电子玫瑰园里<br>网页将在1.12的零点公开<br>当做礼物，祝他生日快乐</p>
+        <p class="refrain">这是我们的不朽</p>
+      </div>
+      <textarea name="message" maxlength="5000" required aria-label="信的内容" placeholder="在这里，写下你的故事……"></textarea>
+      <input name="author" maxlength="40" aria-label="署名" placeholder="署名">
+      <div class="row">
+        <span id="notice" role="status">信件只保存在本机，不会上传或公开。</span>
+        <button type="submit">保存这封信</button>
+      </div>
+    </section>
   </form>
+  <section id="keepsake" hidden aria-label="保存的信件">
+    <div class="letter-tools">
+      <button id="edit" type="button">继续写</button>
+      <a id="download" download="属于你的愿与愁.png">下载图片</a>
+    </div>
+    <p id="saved" role="status"></p>
+    <img id="print" alt="属于你的愿与愁 · 信件长图">
+  </section>
 </dialog>
 <script>
 (function start(){
   const progress=document.getElementById('progress')
-  const src='viewer.js?v=37a56b9d45'
-  const bytes=713008 // release size
+  const src='viewer.js?v=a654760ac7'
+  const bytes=789358 // release size
   let retries=0
   function load(){
     const req=new XMLHttpRequest()
