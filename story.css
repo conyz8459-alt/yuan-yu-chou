@@ -72,6 +72,9 @@ p{margin:0}
 [data-page=wilt] #words p{animation-delay:7.86s}
 [data-page=wilt] #words #line{animation-delay:8.66s;text-indent:1.15em}
 [data-page=answer] #words{top:49%;font-size:clamp(19px,min(3.63dvh,5.65vw),42px)}
+[data-page=answer] #words p{position:relative}
+.lyric-mark{position:absolute;top:0;left:100%;letter-spacing:0;text-indent:0}
+#poem .lyric-mark:first-child{left:auto;right:100%}
 [data-page=answer] #words #poem{animation:arrive 2s .06s both}
 
 /* Both stanzas share a single stable top baseline. No centring by changing block height. */
